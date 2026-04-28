@@ -1,0 +1,397 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dreamzz Cafe - Family Restaurant | Taloja, Navi Mumbai</title>
+<meta name="description" content="Dreamzz Cafe - Premier family restaurant in Taloja, Navi Mumbai. Indian, Chinese, Pizza, Shawarma, Burgers & more. Open till 1 AM.">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Crimson+Pro:wght@300;400;500&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{--gold:#C9A84C;--gold-light:#E8C97A;--cream:#FAF6EE;--dark:#0E0B07;--dark2:#1A1510;--dark3:#251E14;--text-muted:#9C8A6E}
+html{scroll-behavior:smooth}
+body{background:var(--dark);color:var(--cream);font-family:'DM Sans',sans-serif;overflow-x:hidden}
+nav{position:fixed;top:0;width:100%;z-index:100;padding:18px 60px;display:flex;align-items:center;justify-content:space-between;background:rgba(14,11,7,0.9);backdrop-filter:blur(12px);border-bottom:1px solid rgba(201,168,76,0.15);transition:all 0.3s}
+.logo{font-family:'Playfair Display',serif;font-size:22px;color:var(--gold);letter-spacing:2px;text-decoration:none}
+.logo em{font-style:italic;color:var(--cream)}
+.nav-links{display:flex;gap:28px;list-style:none}
+.nav-links a{color:var(--text-muted);text-decoration:none;font-size:12px;letter-spacing:1.5px;text-transform:uppercase;transition:color 0.3s}
+.nav-links a:hover{color:var(--gold)}
+.nav-cta{background:transparent;border:1px solid var(--gold);color:var(--gold);padding:9px 22px;font-size:11px;letter-spacing:1.5px;text-transform:uppercase;cursor:pointer;transition:all 0.3s;text-decoration:none}
+.nav-cta:hover{background:var(--gold);color:var(--dark)}
+.hamburger{display:none;flex-direction:column;gap:5px;cursor:pointer;background:none;border:none;padding:4px}
+.hamburger span{width:24px;height:1.5px;background:var(--cream);display:block}
+.mobile-menu{display:none;position:fixed;inset:0;background:rgba(14,11,7,0.97);z-index:200;flex-direction:column;align-items:center;justify-content:center;gap:28px}
+.mobile-menu a{color:var(--cream);text-decoration:none;font-family:'Playfair Display',serif;font-size:32px;transition:color 0.3s}
+.mobile-menu a:hover{color:var(--gold)}
+.mobile-close{position:absolute;top:24px;right:24px;background:none;border:none;color:var(--cream);font-size:28px;cursor:pointer}
+.hero{min-height:100vh;position:relative;display:flex;align-items:center;justify-content:center;overflow:hidden}
+.hero-bg{position:absolute;inset:0;background:radial-gradient(ellipse at 30% 60%,rgba(201,168,76,0.08) 0%,transparent 60%),linear-gradient(180deg,var(--dark) 0%,var(--dark2) 100%)}
+.hero-img{position:absolute;inset:0;background:url('https://images.unsplash.com/photo-1554118811-1e0d58224f24?w=1600&q=80') center/cover;opacity:0.18}
+.hero-overlay{position:absolute;inset:0;background:linear-gradient(to bottom,rgba(14,11,7,0.3) 0%,rgba(14,11,7,0.7) 60%,var(--dark) 100%)}
+.hero-content{position:relative;text-align:center;padding:0 20px;animation:fadeUp 1.2s ease forwards}
+.hero-badge{font-size:11px;letter-spacing:3px;text-transform:uppercase;color:var(--gold);border:1px solid rgba(201,168,76,0.4);padding:8px 20px;display:inline-block;margin-bottom:32px}
+.hero h1{font-family:'Playfair Display',serif;font-size:clamp(52px,8vw,96px);font-weight:400;line-height:1;margin-bottom:8px}
+.hero h1 em{font-style:italic;color:var(--gold)}
+.hero-sub{font-family:'Crimson Pro',serif;font-size:22px;color:var(--text-muted);margin:20px 0 44px;letter-spacing:1px}
+.hero-btns{display:flex;gap:16px;justify-content:center;flex-wrap:wrap}
+.btn-primary{background:var(--gold);color:var(--dark);padding:16px 40px;font-size:12px;letter-spacing:2px;text-transform:uppercase;border:none;cursor:pointer;font-family:'DM Sans',sans-serif;font-weight:500;transition:all 0.3s;text-decoration:none;display:inline-block}
+.btn-primary:hover{background:var(--gold-light);transform:translateY(-2px)}
+.btn-outline{background:transparent;color:var(--cream);padding:16px 40px;font-size:12px;letter-spacing:2px;text-transform:uppercase;border:1px solid rgba(250,246,238,0.3);font-family:'DM Sans',sans-serif;transition:all 0.3s;text-decoration:none;display:inline-block}
+.btn-outline:hover{border-color:var(--gold);color:var(--gold)}
+.scroll-hint{position:absolute;bottom:40px;left:50%;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:8px;color:var(--text-muted);font-size:11px;letter-spacing:2px;text-transform:uppercase;animation:bounce 2s infinite}
+.scroll-line{width:1px;height:40px;background:linear-gradient(to bottom,transparent,var(--gold))}
+section{padding:90px 60px}
+.section-tag{font-size:11px;letter-spacing:3px;text-transform:uppercase;color:var(--gold);display:flex;align-items:center;gap:12px;margin-bottom:16px}
+.section-tag::before,.section-tag::after{content:'';flex:1;height:1px;background:rgba(201,168,76,0.3);max-width:40px}
+.section-h{font-family:'Playfair Display',serif;font-size:clamp(32px,4vw,48px);font-weight:400;line-height:1.15}
+.section-h em{font-style:italic;color:var(--gold)}
+.story{background:var(--dark2);display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:center}
+.story-imgs{position:relative;height:500px}
+.story-img1{position:absolute;left:0;top:0;width:75%;height:80%;object-fit:cover;transition:transform 0.5s}
+.story-img2{position:absolute;right:0;bottom:0;width:60%;height:65%;object-fit:cover;transition:transform 0.5s}
+.story-imgs:hover .story-img1{transform:translate(-4px,-4px)}
+.story-imgs:hover .story-img2{transform:translate(4px,4px)}
+.story-gold-box{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);background:var(--gold);padding:20px 28px;text-align:center;z-index:2}
+.story-gold-box span{display:block;font-family:'Playfair Display',serif;font-size:32px;font-weight:700;color:var(--dark);line-height:1}
+.story-gold-box small{font-size:10px;letter-spacing:2px;text-transform:uppercase;color:rgba(14,11,7,0.7)}
+.story-text p{color:var(--text-muted);font-family:'Crimson Pro',serif;font-size:18px;line-height:1.9;margin:20px 0}
+.story-features{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:32px}
+.feat-item{padding:18px;border:1px solid rgba(201,168,76,0.15);transition:border-color 0.3s}
+.feat-item:hover{border-color:rgba(201,168,76,0.5)}
+.feat-icon{font-size:20px;margin-bottom:6px}
+.feat-item h4{font-size:12px;letter-spacing:1px;text-transform:uppercase;color:var(--cream);margin-bottom:3px}
+.feat-item p{font-size:12px;color:var(--text-muted);line-height:1.5}
+.menu-section{background:var(--dark)}
+.menu-header{text-align:center;margin-bottom:50px}
+.menu-tabs{display:flex;justify-content:center;flex-wrap:wrap;margin-bottom:50px;border-bottom:1px solid rgba(201,168,76,0.2)}
+.menu-tab{padding:12px 20px;font-size:11px;letter-spacing:2px;text-transform:uppercase;color:var(--text-muted);cursor:pointer;border:none;background:none;font-family:'DM Sans',sans-serif;transition:all 0.3s;border-bottom:2px solid transparent;margin-bottom:-1px}
+.menu-tab.active{color:var(--gold);border-bottom-color:var(--gold)}
+.menu-tab:hover{color:var(--cream)}
+.menu-panel{display:none}
+.menu-panel.active{display:grid;grid-template-columns:repeat(3,1fr);gap:2px}
+.shakes-panel{display:none}
+.shakes-panel.active{display:grid;grid-template-columns:1fr 1fr;gap:2px}
+.menu-card{background:var(--dark2);overflow:hidden;cursor:pointer;transition:transform 0.4s}
+.menu-card:hover{transform:scale(1.01)}
+.menu-img{width:100%;height:210px;object-fit:cover;transition:transform 0.5s;display:block;background:var(--dark3)}
+.menu-card:hover .menu-img{transform:scale(1.06)}
+.menu-info{padding:18px 22px 22px}
+.menu-name{font-family:'Playfair Display',serif;font-size:17px;color:var(--cream);margin-bottom:5px}
+.menu-desc{font-size:12px;color:var(--text-muted);line-height:1.65;margin-bottom:14px}
+.menu-footer{display:flex;justify-content:space-between;align-items:center}
+.menu-price{font-family:'Playfair Display',serif;font-size:20px;color:var(--gold)}
+.menu-badge{font-size:10px;letter-spacing:1.5px;text-transform:uppercase;color:var(--gold);border:1px solid rgba(201,168,76,0.4);padding:3px 9px}
+.shake-row{display:flex;justify-content:space-between;align-items:center;padding:10px 0;border-bottom:1px solid rgba(201,168,76,0.08)}
+.shake-name{font-size:14px;color:var(--cream)}
+.shake-price{font-family:'Playfair Display',serif;font-size:16px;color:var(--gold)}
+.gallery-section{background:var(--dark3);padding:90px 0}
+.gallery-header{text-align:center;padding:0 60px;margin-bottom:50px}
+.gallery-grid{display:grid;grid-template-columns:repeat(4,1fr);grid-template-rows:auto auto;gap:3px;padding:0 60px}
+.gal-item{overflow:hidden;cursor:pointer;position:relative}
+.gal-item.big{grid-column:span 2;grid-row:span 2}
+.gal-item img{width:100%;height:100%;min-height:210px;object-fit:cover;transition:transform 0.5s;display:block}
+.gal-item:hover img{transform:scale(1.05)}
+.gal-overlay{position:absolute;inset:0;background:rgba(14,11,7,0);transition:background 0.3s;display:flex;align-items:center;justify-content:center}
+.gal-item:hover .gal-overlay{background:rgba(14,11,7,0.4)}
+.gal-icon{opacity:0;transition:opacity 0.3s;font-size:26px;color:var(--gold)}
+.gal-item:hover .gal-icon{opacity:1}
+.stats{background:var(--gold);padding:56px;display:grid;grid-template-columns:repeat(4,1fr)}
+.stat-item{text-align:center;padding:16px;border-right:1px solid rgba(14,11,7,0.15)}
+.stat-item:last-child{border-right:none}
+.stat-num{font-family:'Playfair Display',serif;font-size:48px;font-weight:700;color:var(--dark);line-height:1}
+.stat-label{font-size:10px;letter-spacing:2px;text-transform:uppercase;color:rgba(14,11,7,0.6);margin-top:5px}
+.map-section iframe{width:100%;height:400px;border:none;display:block}
+.map-info-bar{background:var(--dark3);padding:24px 60px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:16px;border-top:1px solid rgba(201,168,76,0.15)}
+.map-info-item{display:flex;align-items:center;gap:12px}
+.map-info-item label{font-size:10px;letter-spacing:2px;text-transform:uppercase;color:var(--gold);display:block}
+.map-info-item span{color:var(--cream);font-size:13px}
+.map-directions{background:var(--gold);color:var(--dark);padding:12px 26px;font-size:11px;letter-spacing:2px;text-transform:uppercase;text-decoration:none;font-family:'DM Sans',sans-serif;font-weight:500;transition:all 0.3s;display:inline-block}
+.map-directions:hover{background:var(--gold-light)}
+.hours-contact{background:var(--dark2);display:grid;grid-template-columns:1fr 1fr}
+.hours-block{padding:80px 60px;border-right:1px solid rgba(201,168,76,0.1)}
+.contact-block{padding:80px 60px}
+.hours-list{margin-top:32px}
+.hours-row{display:flex;justify-content:space-between;padding:14px 0;border-bottom:1px solid rgba(201,168,76,0.08)}
+.hours-day{font-size:12px;letter-spacing:1px;color:var(--text-muted);text-transform:uppercase}
+.hours-time{font-family:'Crimson Pro',serif;font-size:16px;color:var(--cream)}
+.contact-item{display:flex;align-items:flex-start;gap:14px;margin-bottom:24px}
+.contact-icon{width:42px;height:42px;border:1px solid rgba(201,168,76,0.3);display:flex;align-items:center;justify-content:center;font-size:16px;flex-shrink:0}
+.contact-info label{font-size:10px;letter-spacing:2px;text-transform:uppercase;color:var(--gold);display:block;margin-bottom:3px}
+.contact-info span{color:var(--cream);font-size:14px;line-height:1.6}
+.wa-btn{display:inline-flex;align-items:center;gap:12px;background:#25D366;color:white;padding:14px 28px;font-size:12px;letter-spacing:1px;text-transform:uppercase;text-decoration:none;margin-top:20px;font-family:'DM Sans',sans-serif;transition:all 0.3s}
+.wa-btn:hover{background:#128C7E;transform:translateY(-2px)}
+footer{background:var(--dark);border-top:1px solid rgba(201,168,76,0.1);padding:56px;text-align:center}
+.footer-logo{font-family:'Playfair Display',serif;font-size:26px;color:var(--gold);margin-bottom:12px;letter-spacing:2px}
+.footer-logo em{font-style:italic;color:var(--cream)}
+.footer-links{display:flex;justify-content:center;gap:28px;margin:20px 0;list-style:none;flex-wrap:wrap}
+.footer-links a{color:var(--text-muted);text-decoration:none;font-size:11px;letter-spacing:1.5px;text-transform:uppercase;transition:color 0.3s}
+.footer-links a:hover{color:var(--gold)}
+.footer-divider{width:50px;height:1px;background:rgba(201,168,76,0.3);margin:20px auto}
+.footer-copy{font-size:11px;color:var(--text-muted);letter-spacing:1px}
+.order-modal-bg{position:fixed;inset:0;background:rgba(0,0,0,0.85);z-index:1000;display:none;align-items:center;justify-content:center;padding:20px;backdrop-filter:blur(6px)}
+.order-modal-bg.open{display:flex}
+.order-modal{background:var(--dark2);width:100%;max-width:680px;max-height:90vh;overflow-y:auto;position:relative;border:1px solid rgba(201,168,76,0.2)}
+.order-modal::-webkit-scrollbar{width:4px}
+.order-modal::-webkit-scrollbar-track{background:var(--dark3)}
+.order-modal::-webkit-scrollbar-thumb{background:var(--gold)}
+.om-header{background:var(--dark3);padding:24px 28px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid rgba(201,168,76,0.15);position:sticky;top:0;z-index:2}
+.om-title{font-family:'Playfair Display',serif;font-size:24px;color:var(--gold)}
+.om-close{background:none;border:1px solid rgba(201,168,76,0.3);color:var(--cream);width:36px;height:36px;cursor:pointer;font-size:18px;display:flex;align-items:center;justify-content:center;transition:all 0.2s}
+.om-close:hover{background:var(--gold);color:var(--dark);border-color:var(--gold)}
+.om-phone-step{padding:32px 28px}
+.om-phone-step h3{font-family:'Playfair Display',serif;font-size:20px;color:var(--cream);margin-bottom:8px}
+.om-phone-step p{color:var(--text-muted);font-size:13px;margin-bottom:24px}
+.phone-input-wrap{display:flex;gap:0}
+.phone-prefix{background:var(--dark3);border:1px solid rgba(201,168,76,0.3);border-right:none;padding:12px 16px;color:var(--gold);font-size:15px;font-weight:500;display:flex;align-items:center}
+.phone-input{flex:1;background:var(--dark3);border:1px solid rgba(201,168,76,0.3);padding:12px 16px;color:var(--cream);font-size:15px;font-family:'DM Sans',sans-serif;outline:none;transition:border-color 0.2s}
+.phone-input:focus{border-color:var(--gold)}
+.phone-input::placeholder{color:var(--text-muted)}
+.phone-continue-btn{width:100%;background:var(--gold);color:var(--dark);border:none;padding:14px;font-size:12px;letter-spacing:2px;text-transform:uppercase;cursor:pointer;font-family:'DM Sans',sans-serif;font-weight:500;margin-top:16px;transition:all 0.2s}
+.phone-continue-btn:hover{background:var(--gold-light)}
+.phone-error{color:#e57373;font-size:12px;margin-top:8px;display:none}
+.om-menu-step{display:none;padding:20px 28px}
+.om-cat-tabs{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:24px}
+.om-cat-tab{padding:8px 16px;font-size:11px;letter-spacing:1.5px;text-transform:uppercase;color:var(--text-muted);cursor:pointer;border:1px solid rgba(201,168,76,0.2);background:none;font-family:'DM Sans',sans-serif;transition:all 0.2s}
+.om-cat-tab.active{background:var(--gold);color:var(--dark);border-color:var(--gold)}
+.om-cat-tab:hover:not(.active){border-color:var(--gold);color:var(--gold)}
+.om-items-list{display:flex;flex-direction:column;gap:2px}
+.om-item{background:var(--dark3);display:flex;align-items:center;overflow:hidden;transition:all 0.2s}
+.om-item:hover{background:#201a12}
+.om-item img{width:80px;height:70px;object-fit:cover;flex-shrink:0}
+.om-item-info{flex:1;padding:10px 14px}
+.om-item-name{font-size:14px;color:var(--cream);font-weight:500;margin-bottom:2px}
+.om-item-desc{font-size:11px;color:var(--text-muted);line-height:1.4}
+.om-item-price{font-family:'Playfair Display',serif;font-size:16px;color:var(--gold);padding:0 8px;white-space:nowrap}
+.om-qty{display:flex;align-items:center;gap:0;flex-shrink:0;margin-right:12px}
+.om-qty-btn{width:28px;height:28px;background:rgba(201,168,76,0.15);border:1px solid rgba(201,168,76,0.3);color:var(--gold);cursor:pointer;font-size:16px;display:flex;align-items:center;justify-content:center;transition:all 0.2s;font-family:'DM Sans',sans-serif}
+.om-qty-btn:hover{background:var(--gold);color:var(--dark)}
+.om-qty-num{width:32px;text-align:center;font-size:14px;color:var(--cream);font-weight:500}
+.om-cart-bar{position:sticky;bottom:0;background:var(--dark3);border-top:1px solid rgba(201,168,76,0.2);padding:16px 28px;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.om-cart-info{display:flex;flex-direction:column}
+.om-cart-count{font-size:11px;letter-spacing:1px;color:var(--text-muted);text-transform:uppercase}
+.om-cart-total{font-family:'Playfair Display',serif;font-size:22px;color:var(--gold)}
+.om-whatsapp-btn{background:#25D366;color:white;border:none;padding:14px 28px;font-size:12px;letter-spacing:1.5px;text-transform:uppercase;cursor:pointer;font-family:'DM Sans',sans-serif;font-weight:500;display:flex;align-items:center;gap:10px;transition:all 0.2s;white-space:nowrap}
+.om-whatsapp-btn:hover{background:#128C7E}
+.om-whatsapp-btn:disabled{background:var(--dark3);border:1px solid rgba(201,168,76,0.2);color:var(--text-muted);cursor:not-allowed}
+.float-order-btn{position:fixed;bottom:28px;right:28px;z-index:90;background:var(--gold);color:var(--dark);border:none;padding:16px 28px;font-size:12px;letter-spacing:2px;text-transform:uppercase;cursor:pointer;font-family:'DM Sans',sans-serif;font-weight:700;display:flex;align-items:center;gap:10px;box-shadow:0 8px 32px rgba(201,168,76,0.35);transition:all 0.3s;animation:pulse 2.5s infinite}
+.float-order-btn:hover{background:var(--gold-light);transform:translateY(-3px)}
+.cart-badge{background:var(--dark);color:var(--gold);border-radius:50%;width:22px;height:22px;font-size:12px;font-weight:700;display:none;align-items:center;justify-content:center}
+.cart-badge.show{display:flex}
+@keyframes pulse{0%,100%{box-shadow:0 8px 32px rgba(201,168,76,0.35)}50%{box-shadow:0 8px 48px rgba(201,168,76,0.6)}}
+@keyframes fadeUp{from{opacity:0;transform:translateY(40px)}to{opacity:1;transform:translateY(0)}}
+@keyframes bounce{0%,100%{transform:translateX(-50%) translateY(0)}50%{transform:translateX(-50%) translateY(8px)}}
+.reveal{opacity:0;transform:translateY(30px);transition:opacity 0.8s ease,transform 0.8s ease}
+.reveal.visible{opacity:1;transform:translateY(0)}
+@media(max-width:900px){nav{padding:14px 20px}.nav-links,.nav-cta{display:none}.hamburger{display:flex}section{padding:60px 20px}.story{grid-template-columns:1fr}.story-imgs{height:300px}.menu-panel.active{grid-template-columns:1fr 1fr}.shakes-panel.active{grid-template-columns:1fr}.gallery-grid{grid-template-columns:1fr 1fr;padding:0 20px}.gal-item.big{grid-column:span 2}.stats{grid-template-columns:1fr 1fr;padding:36px 20px}.stat-item{border-right:none;border-bottom:1px solid rgba(14,11,7,0.15)}.hours-contact{grid-template-columns:1fr}.hours-block{border-right:none;border-bottom:1px solid rgba(201,168,76,0.1);padding:60px 20px}.contact-block{padding:60px 20px}.map-info-bar{padding:16px 20px;flex-direction:column;align-items:flex-start}footer{padding:40px 20px}.float-order-btn{bottom:20px;right:16px;padding:14px 20px;font-size:11px}}
+@media(max-width:580px){.menu-panel.active{grid-template-columns:1fr}.gallery-grid{grid-template-columns:1fr}.gal-item.big{grid-column:span 1}.stats{grid-template-columns:1fr 1fr}}
+</style>
+</head>
+<body>
+<button class="float-order-btn" onclick="openOrderModal()">
+  <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M7 18c-1.1 0-2 .9-2 2s.9 2 2 2 2-.9 2-2-.9-2-2-2zm10 0c-1.1 0-2 .9-2 2s.9 2 2 2 2-.9 2-2-.9-2-2-2zm-1.45-5c.75 0 1.41-.41 1.75-1.03L21 4H5.21l-.94-2H1v2h2l3.6 7.59L5.25 14c-.16.28-.25.61-.25.96C5 16.1 5.9 17 7 17h14v-2H7.42c-.14 0-.25-.11-.25-.25l.03-.12.9-1.63H17z"/></svg>
+  Order Now
+  <span class="cart-badge" id="cartBadge">0</span>
+</button>
+<div class="order-modal-bg" id="orderModalBg" onclick="closeOnBg(event)">
+  <div class="order-modal" id="orderModal">
+    <div class="om-header"><div class="om-title">🛒 Place Your Order</div><button class="om-close" onclick="closeOrderModal()">✕</button></div>
+    <div class="om-phone-step" id="phoneStep">
+      <h3>Enter Your Phone Number</h3>
+      <p>So we can confirm your order on WhatsApp</p>
+      <div class="phone-input-wrap"><div class="phone-prefix">🇮🇳 +91</div><input class="phone-input" id="phoneInput" type="tel" maxlength="10" placeholder="Enter 10-digit number" oninput="this.value=this.value.replace(/[^0-9]/g,'')"></div>
+      <div class="phone-error" id="phoneError">Please enter a valid 10-digit number</div>
+      <button class="phone-continue-btn" onclick="continueToMenu()">Continue to Menu →</button>
+    </div>
+    <div class="om-menu-step" id="menuStep">
+      <div style="margin-bottom:16px"><span style="font-size:12px;color:var(--text-muted)">Ordering as: </span><span style="color:var(--gold);font-size:13px;font-weight:500" id="orderingAs"></span><button onclick="backToPhone()" style="background:none;border:none;color:var(--text-muted);font-size:11px;cursor:pointer;margin-left:8px;text-decoration:underline">Change</button></div>
+      <div class="om-cat-tabs" id="omCatTabs"></div>
+      <div class="om-items-list" id="omItemsList"></div>
+    </div>
+    <div class="om-cart-bar" id="omCartBar" style="display:none">
+      <div class="om-cart-info"><div class="om-cart-count" id="omCartCount">0 items</div><div class="om-cart-total" id="omCartTotal">₹0</div></div>
+      <button class="om-whatsapp-btn" id="omSendBtn" onclick="sendToWhatsApp()">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+        Send Order on WhatsApp
+      </button>
+    </div>
+  </div>
+</div>
+<nav id="navbar">
+  <a href="#" class="logo">Dreamzz <em>Cafe</em></a>
+  <ul class="nav-links"><li><a href="#home">Home</a></li><li><a href="#story">About</a></li><li><a href="#menu">Menu</a></li><li><a href="#gallery">Gallery</a></li><li><a href="#location">Location</a></li><li><a href="#contact">Contact</a></li></ul>
+  <a href="#" class="nav-cta" onclick="openOrderModal();return false">Order Now</a>
+  <button class="hamburger" id="hamburger"><span></span><span></span><span></span></button>
+</nav>
+<div class="mobile-menu" id="mobileMenu">
+  <button class="mobile-close" id="mobileClose">✕</button>
+  <a href="#home" class="mob-link">Home</a><a href="#story" class="mob-link">About</a><a href="#menu" class="mob-link">Menu</a><a href="#gallery" class="mob-link">Gallery</a><a href="#location" class="mob-link">Location</a><a href="#contact" class="mob-link">Contact</a>
+</div>
+<section class="hero" id="home">
+  <div class="hero-bg"></div><div class="hero-img"></div><div class="hero-overlay"></div>
+  <div class="hero-content">
+    <div class="hero-badge">✦ Family Restaurant · Taloja, Navi Mumbai ✦</div>
+    <h1>Dreamzz<br><em>Cafe</em></h1>
+    <p class="hero-sub">Where Every Bite Tells a Story</p>
+    <div class="hero-btns"><a href="#" class="btn-primary" onclick="openOrderModal();return false">Order Now</a><a href="#location" class="btn-outline">Find Us</a></div>
+  </div>
+  <div class="scroll-hint"><div class="scroll-line"></div><span>Scroll</span></div>
+</section>
+<section class="story" id="story">
+  <div class="story-imgs reveal">
+    <img class="story-img1" src="https://images.unsplash.com/photo-1600093463592-8e36ae95ef56?w=800&q=80" alt="Cafe interior">
+    <img class="story-img2" src="https://images.unsplash.com/photo-1555396273-367ea4eb4db5?w=800&q=80" alt="Food">
+    <div class="story-gold-box"><span>4.5★</span><small>22+ Reviews</small></div>
+  </div>
+  <div class="story-text reveal">
+    <div class="section-tag">Our Story</div>
+    <h2 class="section-h">A Premier <em>Culinary</em><br>Experience</h2>
+    <p>Dreamzz Cafe is the premier destination for a diverse culinary journey in Navi Mumbai — from authentic Indian & Chinese dishes to pizzas, shawarmas, platters, shakes and more.</p>
+    <p>Nestled in the heart of Taloja in a cozy, welcoming atmosphere — making every visit unforgettable.</p>
+    <div class="story-features">
+      <div class="feat-item"><div class="feat-icon">🍕</div><h4>Multi-Cuisine</h4><p>Indian, Chinese, Pizza, Shawarma & more</p></div>
+      <div class="feat-item"><div class="feat-icon">👨‍👩‍👧‍👦</div><h4>Family Friendly</h4><p>Perfect for families & groups</p></div>
+      <div class="feat-item"><div class="feat-icon">🌙</div><h4>Late Night</h4><p>Open till 1 AM daily</p></div>
+      <div class="feat-item"><div class="feat-icon">💎</div><h4>Affordable</h4><p>Great food at great prices</p></div>
+    </div>
+  </div>
+</section>
+<section class="menu-section" id="menu">
+  <div class="menu-header reveal">
+    <div class="section-tag" style="justify-content:center">Our Offerings</div>
+    <h2 class="section-h">Signature <em>Menu</em></h2>
+    <p style="color:var(--text-muted);margin-top:14px;font-family:'Crimson Pro',serif;font-size:18px">Handcrafted with love, served with pride</p>
+  </div>
+  <div class="menu-tabs">
+    <button class="menu-tab active" data-tab="pizza">Signature Pizza</button>
+    <button class="menu-tab" data-tab="burgers">Burgers</button>
+    <button class="menu-tab" data-tab="platter">Special Platter</button>
+    <button class="menu-tab" data-tab="indian">Indian</button>
+    <button class="menu-tab" data-tab="chinese">Chinese</button>
+    <button class="menu-tab" data-tab="shakes">Shakes & More</button>
+  </div>
+  <div class="menu-panel active" id="tab-pizza">
+    <div class="menu-card"><img class="menu-img" src="https://images.unsplash.com/photo-1628840042765-356cda07504e?w=600&q=80" alt="Salami Moster Pizza"><div class="menu-info"><h3 class="menu-name">Salami Moster Pizza</h3><p class="menu-desc">Chicken salami, sausage, cheez, basil leafs, sauces, herbs</p><div class="menu-footer"><span class="menu-price">₹899</span><span class="menu-badge">Signature</span></div></div></div>
+    <div class="menu-card"><img class="menu-img" src="https://images.unsplash.com/photo-1513104890138-7c749659a591?w=600&q=80" alt="Chicken Seekh Monster Pizza"><div class="menu-info"><h3 class="menu-name">Chicken Seekh Monster Pizza</h3><p class="menu-desc">Chicken seekh, sauces, mozzarella cheese, spices herbs</p><div class="menu-footer"><span class="menu-price">₹899</span><span class="menu-badge">Must Try</span></div></div></div>
+    <div class="menu-card"><img class="menu-img" src="https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?w=600&q=80" alt="Volcano Cheese Burst Pizza"><div class="menu-info"><h3 class="menu-name">Volcano Cheese Burst Pizza</h3><p class="menu-desc">Crispy chicken, loaded cheese, dough with cheese, spices, herbs, sauces</p><div class="menu-footer"><span class="menu-price">₹999</span><span class="menu-badge">🔥 Hot Fav</span></div></div></div>
+    <div class="menu-card" style="grid-column:span 3;display:flex;align-items:stretch;max-height:280px"><img style="width:380px;min-width:300px;max-width:40%;object-fit:cover;display:block" src="https://images.unsplash.com/photo-1571091718767-18b5b1457add?w=700&q=80" alt="Dreamzz Signature Monster Pizza"><div class="menu-info" style="display:flex;flex-direction:column;justify-content:center"><h3 class="menu-name" style="font-size:22px">Dreamzz Signature Monster Pizza</h3><p class="menu-desc">Chicken seekh, sauces, mozzarella cheese, spices herbs</p><div class="menu-footer"><span class="menu-price" style="font-size:28px">₹1,199</span><span class="menu-badge">Chef's Pride</span></div></div></div>
+  </div>
+  <div class="menu-panel" id="tab-burgers">
+    <div class="menu-card"><img class="menu-img" src="https://images.unsplash.com/photo-1568901346375-23c9450c58cd?w=600&q=80" alt="Crispy Chicken Cheese Burger"><div class="menu-info"><h3 class="menu-name">Crispy Chicken Cheese Burger</h3><p class="menu-desc">Crispy fried chicken, cheese slice, lettuce and special house sauce</p><div class="menu-footer"><span class="menu-price">₹149</span><span class="menu-badge">Popular</span></div></div></div>
+    <div class="menu-card"><img class="menu-img" src="https://images.unsplash.com/photo-1553979459-d2229ba7433b?w=600&q=80" alt="Zinger Cheese Burger"><div class="menu-info"><h3 class="menu-name">Zinger Cheese Burger</h3><p class="menu-desc">Spicy zinger patty with melted cheese, pickles and mayo</p><div class="menu-footer"><span class="menu-price">₹149</span><span class="menu-badge">Spicy 🌶</span></div></div></div>
+    <div class="menu-card"><img class="menu-img" src="https://images.unsplash.com/photo-1594212699903-ec8a3eca50f5?w=600&q=80" alt="Popcorn Cheese Burger"><div class="menu-info"><h3 class="menu-name">Popcorn Cheese Burger</h3><p class="menu-desc">Loaded with popcorn chicken, cheese sauce and crispy slaw</p><div class="menu-footer"><span class="menu-price">₹149</span><span class="menu-badge">Fun Pick</span></div></div></div>
+    <div class="menu-card"><img class="menu-img" src="https://images.unsplash.com/photo-1550547660-d9450f859349?w=600&q=80" alt="Cheese Melting Burger"><div class="menu-info"><h3 class="menu-name">Cheese Melting Burger</h3><p class="menu-desc">Double cheese layers melted over a juicy chicken patty</p><div class="menu-footer"><span class="menu-price">₹149</span><span class="menu-badge">Cheesy ❤</span></div></div></div>
+    <div class="menu-card"><img class="menu-img" src="https://images.unsplash.com/photo-1571091655789-405eb7a3a3a8?w=600&q=80" alt="Dreamzz Signature Burger"><div class="menu-info"><h3 class="menu-name">Dreamzz Signature Burger</h3><p class="menu-desc">Our legendary signature burger — loaded, stacked and unforgettable</p><div class="menu-footer"><span class="menu-price">₹249</span><span class="menu-badge">★ Signature</span></div></div></div>
+    <div class="menu-card" style="background:var(--dark3);display:flex;align-items:center;justify-content:center;flex-direction:column;gap:12px;padding:32px"><div style="font-size:48px">🍔</div><p style="color:var(--text-muted);font-family:'Crimson Pro',serif;font-size:17px;text-align:center;line-height:1.7">All burgers made fresh & hot to order!</p><button onclick="openOrderModal()" style="background:var(--gold);color:var(--dark);padding:12px 24px;font-size:11px;letter-spacing:2px;text-transform:uppercase;border:none;font-family:'DM Sans',sans-serif;font-weight:500;cursor:pointer;margin-top:8px">Order Now</button></div>
+  </div>
+  <div class="menu-panel" id="tab-platter">
+    <div class="menu-card"><img class="menu-img" src="https://images.unsplash.com/photo-1529006557810-274b9b2fc783?w=600&q=80" alt="Classic Chicken"><div class="menu-info"><h3 class="menu-name">Classic Chicken</h3><p class="menu-desc">200g chicken, garlic mayo, hummus, pickle, fries, 2 kaboos</p><div class="menu-footer"><span class="menu-price">₹250</span><span class="menu-badge">Classic</span></div></div></div>
+    <div class="menu-card"><img class="menu-img" src="https://images.unsplash.com/photo-1611599538835-b52a8c2f9083?w=600&q=80" alt="BBQ Chicken"><div class="menu-info"><h3 class="menu-name">BBQ Chicken</h3><p class="menu-desc">250g chicken, BBQ sauce, garlic mayo, hummus, pickle, fries, 2 kaboos</p><div class="menu-footer"><span class="menu-price">₹250</span><span class="menu-badge">BBQ Fav</span></div></div></div>
+    <div class="menu-card"><img class="menu-img" src="https://images.unsplash.com/photo-1588166524941-3bf61a9c41db?w=600&q=80" alt="Chicken Tikka"><div class="menu-info"><h3 class="menu-name">Chicken Tikka</h3><p class="menu-desc">250g chicken, tikka sauce, garlic mayo, hummus, pickle, fries, 2 kaboos</p><div class="menu-footer"><span class="menu-price">₹250</span><span class="menu-badge">Spicy</span></div></div></div>
+    <div class="menu-card"><img class="menu-img" src="https://images.unsplash.com/photo-1585937421612-70a008356fbe?w=600&q=80" alt="Mexicana"><div class="menu-info"><h3 class="menu-name">Mexicana</h3><p class="menu-desc">250g chicken, exotic vegg, garlic mayo, hummus, pickle, fries, 2 kaboos</p><div class="menu-footer"><span class="menu-price">₹300</span><span class="menu-badge">Exotic</span></div></div></div>
+    <div class="menu-card"><img class="menu-img" src="https://images.unsplash.com/photo-1567188040759-fb8a883dc6d8?w=600&q=80" alt="Dreamzz Special"><div class="menu-info"><h3 class="menu-name">Dreamzz Special</h3><p class="menu-desc">200g chicken, cheese, garlic mayo, hummus, fries, pickle, 2 kaboos, 500ml cola</p><div class="menu-footer"><span class="menu-price">₹300</span><span class="menu-badge">★ Special</span></div></div></div>
+    <div class="menu-card"><img class="menu-img" src="https://images.unsplash.com/photo-1498654896293-37aacf113fd9?w=600&q=80" alt="Spl Turkish Chicken"><div class="menu-info"><h3 class="menu-name">Spl. Turkish Chicken</h3><p class="menu-desc">250g chicken x2, cheesy fries, garlic mayo, hummus, pickle, 2 kaboos</p><div class="menu-footer"><span class="menu-price">₹330</span><span class="menu-badge">Turkish</span></div></div></div>
+    <div class="menu-card" style="grid-column:1/-1;display:flex;align-items:stretch;max-height:280px"><img style="width:420px;min-width:280px;max-width:40%;object-fit:cover;display:block" src="https://images.unsplash.com/photo-1504674900247-0877df9cc836?w=700&q=80" alt="Dreamzz Supreme Chicken"><div class="menu-info" style="display:flex;flex-direction:column;justify-content:center"><h3 class="menu-name" style="font-size:22px">Dreamzz Supreme Chicken</h3><p class="menu-desc">250g chicken, chilly garlic chatni, peri peri fries, garlic mayo, hummus, pickle, 2 kaboos</p><div class="menu-footer"><span class="menu-price" style="font-size:28px">₹350</span><span class="menu-badge">Supreme 👑</span></div></div></div>
+  </div>
+  <div class="menu-panel" id="tab-indian">
+    <div class="menu-card"><img class="menu-img" src="https://images.unsplash.com/photo-1585937421612-70a008356fbe?w=600&q=80" alt="Butter Chicken"><div class="menu-info"><h3 class="menu-name">Butter Chicken</h3><p class="menu-desc">Tender chicken in rich tomato-cream sauce with aromatic spices</p><div class="menu-footer"><span class="menu-price">₹220</span><span class="menu-badge">Best Seller</span></div></div></div>
+    <div class="menu-card"><img class="menu-img" src="https://images.unsplash.com/photo-1567188040759-fb8a883dc6d8?w=600&q=80" alt="Dum Biryani"><div class="menu-info"><h3 class="menu-name">Dum Biryani</h3><p class="menu-desc">Fragrant basmati rice slow-cooked with tender meat & whole spices</p><div class="menu-footer"><span class="menu-price">₹260</span><span class="menu-badge">Chef's Pick</span></div></div></div>
+    <div class="menu-card"><img class="menu-img" src="https://images.unsplash.com/photo-1588166524941-3bf61a9c41db?w=600&q=80" alt="Paneer Tikka"><div class="menu-info"><h3 class="menu-name">Paneer Tikka</h3><p class="menu-desc">Marinated cottage cheese grilled to perfection with smoky flavors</p><div class="menu-footer"><span class="menu-price">₹190</span><span class="menu-badge">Veg Special</span></div></div></div>
+  </div>
+  <div class="menu-panel" id="tab-chinese">
+    <div class="menu-card"><img class="menu-img" src="https://images.unsplash.com/photo-1569718212165-3a8278d5f624?w=600&q=80" alt="Hakka Noodles"><div class="menu-info"><h3 class="menu-name">Hakka Noodles</h3><p class="menu-desc">Stir-fried noodles with vegetables in Indo-Chinese sauce</p><div class="menu-footer"><span class="menu-price">₹160</span><span class="menu-badge">Popular</span></div></div></div>
+    <div class="menu-card"><img class="menu-img" src="https://images.unsplash.com/photo-1603133872878-684f208fb84b?w=600&q=80" alt="Chicken Fried Rice"><div class="menu-info"><h3 class="menu-name">Chicken Fried Rice</h3><p class="menu-desc">Wok-tossed rice with chicken and crispy vegetables</p><div class="menu-footer"><span class="menu-price">₹180</span><span class="menu-badge">Best Seller</span></div></div></div>
+    <div class="menu-card"><img class="menu-img" src="https://images.unsplash.com/photo-1548943487-a2e4e43b4853?w=600&q=80" alt="Gobi Manchurian"><div class="menu-info"><h3 class="menu-name">Gobi Manchurian</h3><p class="menu-desc">Crispy cauliflower in tangy Manchurian sauce</p><div class="menu-footer"><span class="menu-price">₹150</span><span class="menu-badge">Veg Hit</span></div></div></div>
+  </div>
+  <div class="shakes-panel" id="tab-shakes">
+    <div style="background:var(--dark2)"><div style="position:relative;overflow:hidden"><img src="https://images.unsplash.com/photo-1572490122747-3968b75cc699?w=700&q=80" alt="Shakes" style="width:100%;height:280px;object-fit:cover;display:block;opacity:0.8"><div style="position:absolute;inset:0;background:linear-gradient(to top,rgba(14,11,7,0.9) 0%,transparent 50%);display:flex;align-items:flex-end;padding:24px"><div><div style="font-size:10px;letter-spacing:3px;text-transform:uppercase;color:var(--gold);margin-bottom:4px">All Shakes</div><div style="font-family:'Playfair Display',serif;font-size:48px;color:var(--gold);line-height:1">₹179<span style="font-size:20px;color:var(--cream)">/-</span></div></div></div></div><div style="padding:20px 28px"><div style="font-family:'Playfair Display',serif;font-size:20px;color:var(--gold);margin-bottom:14px;font-style:italic">Shakes</div><div class="shake-row"><span class="shake-name">Cold Coffee</span><span class="shake-price">₹179</span></div><div class="shake-row"><span class="shake-name">Oreo Milk Shake</span><span class="shake-price">₹179</span></div><div class="shake-row"><span class="shake-name">Kit Kat Milk Shake</span><span class="shake-price">₹179</span></div><div class="shake-row"><span class="shake-name">Dairy Milk Shake</span><span class="shake-price">₹179</span></div><div class="shake-row"><span class="shake-name">Butterscotch Milk Shake</span><span class="shake-price">₹179</span></div><div class="shake-row"><span class="shake-name">Coco Brownie Milk Shake</span><span class="shake-price">₹179</span></div><div class="shake-row"><span class="shake-name">Mango Milk Shake</span><span class="shake-price">₹179</span></div><div class="shake-row"><span class="shake-name">Five Star Milk Shake</span><span class="shake-price">₹179</span></div><div class="shake-row"><span class="shake-name">Strawberry Milk Shake</span><span class="shake-price">₹179</span></div><div class="shake-row"><span class="shake-name">Chocolate Milk Shake</span><span class="shake-price">₹179</span></div><div class="shake-row" style="border:none"><span class="shake-name">Black Currant Milk Shake</span><span class="shake-price">₹179</span></div></div></div>
+    <div style="display:flex;flex-direction:column;gap:2px"><div style="background:var(--dark2);flex:1"><div style="position:relative;overflow:hidden"><img src="https://images.unsplash.com/photo-1606313564200-e75d5e30476c?w=700&q=80" alt="Dessert" style="width:100%;height:220px;object-fit:cover;display:block;opacity:0.85"><div style="position:absolute;inset:0;background:linear-gradient(to top,rgba(14,11,7,0.85) 0%,transparent 50%);display:flex;align-items:flex-end;padding:24px"><div><div style="font-size:10px;letter-spacing:3px;text-transform:uppercase;color:var(--gold);margin-bottom:2px">Dessert</div><div style="font-family:'Playfair Display',serif;font-size:36px;color:var(--gold);line-height:1">₹299/-</div></div></div></div><div style="padding:16px 28px"><div style="font-family:'Playfair Display',serif;font-size:18px;color:var(--gold);margin-bottom:10px;font-style:italic">Dessert</div><div class="shake-row" style="border:none"><span class="shake-name">Choco Sizzling Brownie</span><span class="shake-price">₹299</span></div></div></div><div style="background:var(--dark2);flex:1"><div style="position:relative;overflow:hidden"><img src="https://images.unsplash.com/photo-1543253687-c931c8e01820?w=700&q=80" alt="Beverages" style="width:100%;height:180px;object-fit:cover;display:block;opacity:0.75"><div style="position:absolute;inset:0;background:linear-gradient(to top,rgba(14,11,7,0.85) 0%,transparent 50%);display:flex;align-items:flex-end;padding:20px"><div style="font-size:10px;letter-spacing:3px;text-transform:uppercase;color:var(--gold)">Beverages</div></div></div><div style="padding:16px 28px"><div style="font-family:'Playfair Display',serif;font-size:18px;color:var(--gold);margin-bottom:10px;font-style:italic">Beverages</div><div class="shake-row"><span class="shake-name">Water Bottle</span><span class="shake-price" style="font-size:13px;color:var(--text-muted)">On MRP</span></div><div class="shake-row" style="border:none"><span class="shake-name">Soft Drinks</span><span class="shake-price" style="font-size:13px;color:var(--text-muted)">On MRP</span></div></div></div></div>
+  </div>
+</section>
+<section class="gallery-section" id="gallery">
+  <div class="gallery-header reveal"><div class="section-tag" style="justify-content:center">Our Space</div><h2 class="section-h">Life at <em>Dreamzz</em></h2></div>
+  <div class="gallery-grid">
+    <div class="gal-item big reveal"><img src="https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?w=900&q=80" alt="Cafe"><div class="gal-overlay"><span class="gal-icon">✦</span></div></div>
+    <div class="gal-item reveal"><img src="https://images.unsplash.com/photo-1414235077428-338989a2e8c0?w=600&q=80" alt="Food"><div class="gal-overlay"><span class="gal-icon">✦</span></div></div>
+    <div class="gal-item reveal"><img src="https://images.unsplash.com/photo-1504674900247-0877df9cc836?w=600&q=80" alt="Food"><div class="gal-overlay"><span class="gal-icon">✦</span></div></div>
+    <div class="gal-item reveal"><img src="https://images.unsplash.com/photo-1559339352-11d035aa65de?w=600&q=80" alt="Dessert"><div class="gal-overlay"><span class="gal-icon">✦</span></div></div>
+    <div class="gal-item reveal"><img src="https://images.unsplash.com/photo-1482049016688-2d3e1b311543?w=600&q=80" alt="Food"><div class="gal-overlay"><span class="gal-icon">✦</span></div></div>
+  </div>
+</section>
+<div class="stats reveal">
+  <div class="stat-item"><div class="stat-num" id="s1">0</div><div class="stat-label">Happy Customers</div></div>
+  <div class="stat-item"><div class="stat-num" id="s2">0</div><div class="stat-label">Menu Items</div></div>
+  <div class="stat-item"><div class="stat-num" id="s3">0</div><div class="stat-label">5-Star Reviews</div></div>
+  <div class="stat-item"><div class="stat-num" id="s4">0</div><div class="stat-label">Years Serving</div></div>
+</div>
+<div id="location" class="map-section">
+  <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3771.12!2d73.0906999!3d19.0767776!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3be7eb00134d86dd%3A0xf15b2d3dbc45a45a!2sDreamzz%20Cafe!5e0!3m2!1sen!2sin!4v1714000000000!5m2!1sen!2sin" allowfullscreen="" loading="lazy"></iframe>
+  <div class="map-info-bar">
+    <div class="map-info-item"><span style="font-size:18px">📍</span><div><label>Address</label><span>Neev Plaza, Taloja Phase 1, Navi Mumbai – 410208</span></div></div>
+    <div class="map-info-item"><span style="font-size:18px">📞</span><div><label>Phone</label><span>+91 98209 07368</span></div></div>
+    <div class="map-info-item"><span style="font-size:18px">⏰</span><div><label>Hours</label><span>12:00 PM – 1:00 AM Daily</span></div></div>
+    <a href="https://maps.app.goo.gl/Leo6wv7EZ5mujybg6" class="map-directions" target="_blank">Get Directions ↗</a>
+  </div>
+</div>
+<div class="hours-contact" id="contact">
+  <div class="hours-block reveal">
+    <div class="section-tag">Visit Us</div>
+    <h2 class="section-h">Opening <em>Hours</em></h2>
+    <div class="hours-list">
+      <div class="hours-row"><span class="hours-day">Monday – Wednesday</span><span class="hours-time">12:00 PM – 1:00 AM</span></div>
+      <div class="hours-row"><span class="hours-day">Thursday</span><span class="hours-time">12:30 PM – 1:00 AM</span></div>
+      <div class="hours-row"><span class="hours-day">Friday – Sunday</span><span class="hours-time">12:00 PM – 1:00 AM</span></div>
+    </div>
+    <p style="color:var(--text-muted);font-size:13px;margin-top:20px;line-height:1.8">📍 Neev Plaza, Taloja Phase 1,<br>Taloja Panchanand, Navi Mumbai – 410208</p>
+  </div>
+  <div class="contact-block reveal">
+    <div class="section-tag">Get In Touch</div>
+    <h2 class="section-h">Let's <em>Connect</em></h2>
+    <div style="margin-top:32px">
+      <div class="contact-item"><div class="contact-icon">📞</div><div class="contact-info"><label>Phone</label><span>+91 98209 07368</span></div></div>
+      <div class="contact-item"><div class="contact-icon">📍</div><div class="contact-info"><label>Address</label><span>Neev Plaza, Taloja Phase 1<br>Navi Mumbai, Maharashtra</span></div></div>
+      <div class="contact-item"><div class="contact-icon">⏰</div><div class="contact-info"><label>Today's Hours</label><span>12:00 PM – 1:00 AM</span></div></div>
+    </div>
+    <a href="https://wa.me/+919820907368?text=Hi! I'd like to reserve a table at Dreamzz Cafe." class="wa-btn" target="_blank">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+      Chat on WhatsApp
+    </a>
+  </div>
+</div>
+<footer>
+  <div class="footer-logo">Dreamzz <em>Cafe</em></div>
+  <p style="color:var(--text-muted);font-family:'Crimson Pro',serif;font-size:16px;margin-bottom:14px">Family Restaurant · Taloja, Navi Mumbai</p>
+  <ul class="footer-links"><li><a href="#home">Home</a></li><li><a href="#story">About</a></li><li><a href="#menu">Menu</a></li><li><a href="#gallery">Gallery</a></li><li><a href="#location">Location</a></li><li><a href="#contact">Contact</a></li></ul>
+  <div class="footer-divider"></div>
+  <p class="footer-copy">© 2026 Dreamzz Cafe. All rights reserved. · Taloja, Navi Mumbai</p>
+</footer>
+<script>
+const menuData={
+  'Signature Pizza':[{name:'Salami Moster Pizza',desc:'Chicken salami, sausage, cheez, basil leafs, sauces, herbs',price:899,img:'https://images.unsplash.com/photo-1628840042765-356cda07504e?w=120&q=70'},{name:'Chicken Seekh Monster Pizza',desc:'Chicken seekh, sauces, mozzarella cheese, spices herbs',price:899,img:'https://images.unsplash.com/photo-1513104890138-7c749659a591?w=120&q=70'},{name:'Volcano Cheese Burst Pizza',desc:'Crispy chicken, loaded cheese, dough with cheese, spices, herbs, sauces',price:999,img:'https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?w=120&q=70'},{name:'Dreamzz Signature Monster Pizza',desc:'Chicken seekh, sauces, mozzarella cheese, spices herbs',price:1199,img:'https://images.unsplash.com/photo-1571091718767-18b5b1457add?w=120&q=70'}],
+  'Burgers':[{name:'Crispy Chicken Cheese Burger',desc:'Crispy chicken, cheese slice, lettuce, special sauce',price:149,img:'https://images.unsplash.com/photo-1568901346375-23c9450c58cd?w=120&q=70'},{name:'Zinger Cheese Burger',desc:'Spicy zinger patty, melted cheese, pickles and mayo',price:149,img:'https://images.unsplash.com/photo-1553979459-d2229ba7433b?w=120&q=70'},{name:'Popcorn Cheese Burger',desc:'Popcorn chicken, cheese sauce and crispy slaw',price:149,img:'https://images.unsplash.com/photo-1594212699903-ec8a3eca50f5?w=120&q=70'},{name:'Cheese Melting Burger',desc:'Double cheese layers melted over juicy chicken patty',price:149,img:'https://images.unsplash.com/photo-1550547660-d9450f859349?w=120&q=70'},{name:'Dreamzz Signature Burger',desc:'Our legendary signature burger',price:249,img:'https://images.unsplash.com/photo-1571091655789-405eb7a3a3a8?w=120&q=70'}],
+  'Special Platter':[{name:'Classic Chicken Platter',desc:'200g chicken, garlic mayo, hummus, pickle, fries, 2 kaboos',price:250,img:'https://images.unsplash.com/photo-1529006557810-274b9b2fc783?w=120&q=70'},{name:'BBQ Chicken Platter',desc:'250g chicken, BBQ sauce, garlic mayo, hummus, pickle, fries, 2 kaboos',price:250,img:'https://images.unsplash.com/photo-1611599538835-b52a8c2f9083?w=120&q=70'},{name:'Chicken Tikka Platter',desc:'250g chicken, tikka sauce, garlic mayo, hummus, pickle, fries, 2 kaboos',price:250,img:'https://images.unsplash.com/photo-1588166524941-3bf61a9c41db?w=120&q=70'},{name:'Mexicana Platter',desc:'250g chicken, exotic vegg, garlic mayo, hummus, pickle, fries, 2 kaboos',price:300,img:'https://images.unsplash.com/photo-1585937421612-70a008356fbe?w=120&q=70'},{name:'Dreamzz Special Platter',desc:'200g chicken, cheese, garlic mayo, hummus, fries, pickle, 2 kaboos, 500ml cola',price:300,img:'https://images.unsplash.com/photo-1567188040759-fb8a883dc6d8?w=120&q=70'},{name:'Spl. Turkish Chicken',desc:'250g chicken x2, cheesy fries, garlic mayo, hummus, pickle, 2 kaboos',price:330,img:'https://images.unsplash.com/photo-1498654896293-37aacf113fd9?w=120&q=70'},{name:'Dreamzz Supreme Chicken',desc:'250g chicken, chilly garlic chatni, peri peri fries, garlic mayo, hummus, pickle, 2 kaboos',price:350,img:'https://images.unsplash.com/photo-1504674900247-0877df9cc836?w=120&q=70'}],
+  'Indian':[{name:'Butter Chicken',desc:'Tender chicken in rich tomato-cream sauce',price:220,img:'https://images.unsplash.com/photo-1585937421612-70a008356fbe?w=120&q=70'},{name:'Dum Biryani',desc:'Fragrant basmati rice with tender meat & spices',price:260,img:'https://images.unsplash.com/photo-1567188040759-fb8a883dc6d8?w=120&q=70'},{name:'Paneer Tikka',desc:'Marinated cottage cheese grilled to perfection',price:190,img:'https://images.unsplash.com/photo-1588166524941-3bf61a9c41db?w=120&q=70'}],
+  'Chinese':[{name:'Hakka Noodles',desc:'Stir-fried noodles with vegetables in Indo-Chinese sauce',price:160,img:'https://images.unsplash.com/photo-1569718212165-3a8278d5f624?w=120&q=70'},{name:'Chicken Fried Rice',desc:'Wok-tossed rice with chicken and crispy vegetables',price:180,img:'https://images.unsplash.com/photo-1603133872878-684f208fb84b?w=120&q=70'},{name:'Gobi Manchurian',desc:'Crispy cauliflower in tangy Manchurian sauce',price:150,img:'https://images.unsplash.com/photo-1548943487-a2e4e43b4853?w=120&q=70'}],
+  'Shakes & Dessert':[{name:'Cold Coffee',desc:'Chilled coffee shake',price:179,img:'https://images.unsplash.com/photo-1572490122747-3968b75cc699?w=120&q=70'},{name:'Oreo Milk Shake',desc:'Creamy Oreo blended shake',price:179,img:'https://images.unsplash.com/photo-1572490122747-3968b75cc699?w=120&q=70'},{name:'Kit Kat Milk Shake',desc:'Kit Kat blended shake',price:179,img:'https://images.unsplash.com/photo-1572490122747-3968b75cc699?w=120&q=70'},{name:'Butterscotch Milk Shake',desc:'Creamy butterscotch shake',price:179,img:'https://images.unsplash.com/photo-1572490122747-3968b75cc699?w=120&q=70'},{name:'Chocolate Milk Shake',desc:'Rich chocolate shake',price:179,img:'https://images.unsplash.com/photo-1572490122747-3968b75cc699?w=120&q=70'},{name:'Mango Milk Shake',desc:'Fresh mango shake',price:179,img:'https://images.unsplash.com/photo-1572490122747-3968b75cc699?w=120&q=70'},{name:'Strawberry Milk Shake',desc:'Fresh strawberry shake',price:179,img:'https://images.unsplash.com/photo-1572490122747-3968b75cc699?w=120&q=70'},{name:'Five Star Milk Shake',desc:'Five Star chocolate shake',price:179,img:'https://images.unsplash.com/photo-1572490122747-3968b75cc699?w=120&q=70'},{name:'Black Currant Milk Shake',desc:'Black currant shake',price:179,img:'https://images.unsplash.com/photo-1572490122747-3968b75cc699?w=120&q=70'},{name:'Dairy Milk Shake',desc:'Dairy Milk chocolate shake',price:179,img:'https://images.unsplash.com/photo-1572490122747-3968b75cc699?w=120&q=70'},{name:'Coco Brownie Milk Shake',desc:'Coco brownie shake',price:179,img:'https://images.unsplash.com/photo-1572490122747-3968b75cc699?w=120&q=70'},{name:'Choco Sizzling Brownie',desc:'Hot brownie with ice cream',price:299,img:'https://images.unsplash.com/photo-1606313564200-e75d5e30476c?w=120&q=70'}]
+};
+let cart={},customerPhone='',currentCat=Object.keys(menuData)[0];
+function openOrderModal(){document.getElementById('orderModalBg').classList.add('open');document.body.style.overflow='hidden';document.getElementById('phoneStep').style.display='block';document.getElementById('menuStep').style.display='none';document.getElementById('omCartBar').style.display='none';}
+function closeOrderModal(){document.getElementById('orderModalBg').classList.remove('open');document.body.style.overflow='';}
+function closeOnBg(e){if(e.target===document.getElementById('orderModalBg'))closeOrderModal();}
+function continueToMenu(){const val=document.getElementById('phoneInput').value.trim();const err=document.getElementById('phoneError');if(val.length!==10){err.style.display='block';return;}err.style.display='none';customerPhone=val;document.getElementById('orderingAs').textContent='+91 '+val;document.getElementById('phoneStep').style.display='none';document.getElementById('menuStep').style.display='block';document.getElementById('omCartBar').style.display='flex';buildCatTabs();renderItems(currentCat);}
+function backToPhone(){document.getElementById('phoneStep').style.display='block';document.getElementById('menuStep').style.display='none';document.getElementById('omCartBar').style.display='none';}
+function buildCatTabs(){const wrap=document.getElementById('omCatTabs');wrap.innerHTML='';Object.keys(menuData).forEach(cat=>{const b=document.createElement('button');b.className='om-cat-tab'+(cat===currentCat?' active':'');b.textContent=cat;b.onclick=()=>{currentCat=cat;document.querySelectorAll('.om-cat-tab').forEach(x=>x.classList.remove('active'));b.classList.add('active');renderItems(cat);};wrap.appendChild(b);});}
+function renderItems(cat){const list=document.getElementById('omItemsList');list.innerHTML='';menuData[cat].forEach((item,i)=>{const key=cat+'_'+i;const qty=cart[key]?cart[key].qty:0;const div=document.createElement('div');div.className='om-item';div.innerHTML=`<img src="${item.img}" alt="${item.name}" onerror="this.style.display='none'"><div class="om-item-info"><div class="om-item-name">${item.name}</div><div class="om-item-desc">${item.desc}</div></div><div class="om-item-price">₹${item.price}</div><div class="om-qty"><button class="om-qty-btn" onclick="changeQty('${cat}',${i},-1)">−</button><div class="om-qty-num" id="qty_${cat.replace(/\s/g,'_')}_${i}">${qty}</div><button class="om-qty-btn" onclick="changeQty('${cat}',${i},1)">+</button></div>`;list.appendChild(div);});}
+function changeQty(cat,idx,delta){const key=cat+'_'+idx;const item=menuData[cat][idx];if(!cart[key])cart[key]={...item,qty:0};cart[key].qty=Math.max(0,cart[key].qty+delta);if(cart[key].qty===0)delete cart[key];const qEl=document.getElementById('qty_'+cat.replace(/\s/g,'_')+'_'+idx);if(qEl)qEl.textContent=cart[key]?cart[key].qty:0;updateCartBar();}
+function updateCartBar(){let count=0,total=0;Object.values(cart).forEach(it=>{count+=it.qty;total+=it.qty*it.price;});document.getElementById('omCartCount').textContent=count+(count===1?' item':' items');document.getElementById('omCartTotal').textContent='₹'+total.toLocaleString('en-IN');const badge=document.getElementById('cartBadge');if(count>0){badge.textContent=count;badge.classList.add('show');}else{badge.classList.remove('show');}document.getElementById('omSendBtn').disabled=count===0;}
+function sendToWhatsApp(){const items=Object.values(cart).filter(it=>it.qty>0);if(!items.length)return;let total=0;let lines=items.map(it=>{total+=it.qty*it.price;return`  • ${it.name} x${it.qty} = ₹${it.qty*it.price}`;}).join('\n');const msg=`🍽️ *New Order — Dreamzz Cafe*\n\n📞 *Customer Phone:* +91 ${customerPhone}\n\n*Order Details:*\n${lines}\n\n💰 *Total: ₹${total.toLocaleString('en-IN')}*\n\nPlease confirm my order. Thank you! 🙏`;window.open('https://wa.me/919820907368?text='+encodeURIComponent(msg),'_blank');}
+window.addEventListener('scroll',()=>{const n=document.getElementById('navbar');n.style.padding=window.scrollY>60?'12px 60px':'18px 60px';});
+document.querySelectorAll('.menu-tab').forEach(tab=>{tab.addEventListener('click',()=>{document.querySelectorAll('.menu-tab').forEach(t=>t.classList.remove('active'));document.querySelectorAll('.menu-panel,.shakes-panel').forEach(p=>p.classList.remove('active'));tab.classList.add('active');const el=document.getElementById('tab-'+tab.dataset.tab);if(el)el.classList.add('active');});});
+const ro=new IntersectionObserver(entries=>{entries.forEach(e=>{if(e.isIntersecting)e.target.classList.add('visible')});},{threshold:0.1});document.querySelectorAll('.reveal').forEach(el=>ro.observe(el));
+function animateCount(el,target,suffix=''){let cur=0;const step=Math.ceil(target/60);const t=setInterval(()=>{cur=Math.min(cur+step,target);el.textContent=cur+suffix;if(cur>=target)clearInterval(t);},25);}
+const so=new IntersectionObserver(entries=>{if(entries[0].isIntersecting){animateCount(document.getElementById('s1'),5000,'+');animateCount(document.getElementById('s2'),35,'+');animateCount(document.getElementById('s3'),22,'+');animateCount(document.getElementById('s4'),5,'+');so.disconnect();}},{threshold:0.3});so.observe(document.querySelector('.stats'));
+document.getElementById('hamburger').addEventListener('click',()=>{document.getElementById('mobileMenu').style.display='flex'});document.getElementById('mobileClose').addEventListener('click',()=>{document.getElementById('mobileMenu').style.display='none'});document.querySelectorAll('.mob-link').forEach(l=>{l.addEventListener('click',()=>{document.getElementById('mobileMenu').style.display='none'});});
+document.getElementById('phoneInput').addEventListener('keydown',e=>{if(e.key==='Enter')continueToMenu();});
+</script>
+</body>
+</html>
